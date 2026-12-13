@@ -82,21 +82,33 @@ function buildMarkdown(check: Check, target: string, results: CheckResult[] | un
   const lines = [`# ${check.name}`, ""];
   if (target) lines.push(`\`${target}\``, "");
   if (check.description) lines.push(check.description, "");
-  lines.push(`**Status:** ${statusLabel(displayStatus(check))}`, "", "## Recent Results", "");
+  lines.push("## Recent Results", "");
   if (!results) {
     lines.push("_Loading…_");
   } else if (results.length === 0) {
     lines.push("_No results yet._");
   } else {
-    lines.push("| | Time | Response time | Region | Details |", "|---|---|---|---|---|");
+    // Show the region only when the check runs in several of them.
+    const regions = new Set(results.map((r) => r.region).filter(Boolean));
     for (const r of results) {
       const s = r.status.toLowerCase();
-      lines.push(
-        `| ${STATUS_EMOJI[s] ?? "⚪️"} ${statusLabel(s)} | ${new Date(r.periodStart).toLocaleString()} | ${formatDuration(r.durationMs)} | ${r.region ?? ""} | ${escapeCell(resultDetails(r))} |`,
-      );
+      const parts = [
+        `${STATUS_EMOJI[s] ?? "⚪️"} **${statusLabel(s)}**`,
+        formatTime(r.periodStart),
+        formatDuration(r.durationMs),
+        regions.size > 1 ? r.region : undefined,
+        escapeCell(resultDetails(r)),
+      ].filter(Boolean);
+      lines.push(`${parts.join(" · ")}  `);
     }
   }
   return lines.join("\n");
+}
+
+function formatTime(iso: string): string {
+  const date = new Date(iso);
+  const sameDay = date.toDateString() === new Date().toDateString();
+  return sameDay ? date.toLocaleTimeString() : date.toLocaleString();
 }
 
 function resultDetails(result: CheckResult): string {
