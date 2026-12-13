@@ -15,15 +15,29 @@ const STATUS_EMOJI: Record<string, string> = {
 };
 
 export function CheckDetail(props: { check: Check; url?: string }) {
-  const { check, url } = props;
+  const { url } = props;
   const client = getClient();
+  // The list item is only the starting point: Refresh reloads the check (status, since...) and its results.
+  const {
+    data: check,
+    isLoading: isLoadingCheck,
+    revalidate: revalidateCheck,
+  } = useCachedPromise((uid: string) => client.getCheck(uid), [props.check.uid], {
+    initialData: props.check,
+    failureToastOptions: { title: "Could not refresh the check" },
+  });
   const {
     data: results,
-    isLoading,
-    revalidate,
-  } = useCachedPromise((uid: string) => client.listResults(uid, 20), [check.uid], {
+    isLoading: isLoadingResults,
+    revalidate: revalidateResults,
+  } = useCachedPromise((uid: string) => client.listResults(uid, 20), [props.check.uid], {
     failureToastOptions: { title: "Could not load results" },
   });
+  const isLoading = isLoadingCheck || isLoadingResults;
+  const revalidate = () => {
+    revalidateCheck();
+    revalidateResults();
+  };
 
   const target = checkTarget(check);
   const status = displayStatus(check);
