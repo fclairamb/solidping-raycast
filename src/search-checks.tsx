@@ -102,7 +102,10 @@ function CheckItem(props: { check: Check; dashboardUrl?: string; onRefresh: () =
               <Action.CopyToClipboard
                 title="Copy Target"
                 content={target}
-                shortcut={Keyboard.Shortcut.Common.CopyDeeplink}
+                shortcut={{
+                  macOS: { modifiers: ["cmd", "shift"], key: "t" },
+                  Windows: { modifiers: ["ctrl", "shift"], key: "t" },
+                }}
               />
             )}
             <Action.CopyToClipboard title="Copy Slug" content={check.slug} />
