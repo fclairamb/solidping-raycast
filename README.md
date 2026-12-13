@@ -11,6 +11,21 @@
 | **Menu Bar Status**  | A menu bar indicator refreshed every minute: green when all checks are up, orange when a check fails without an open incident, red with the number of open incidents. The menu lists the incidents and the failing checks. |
 | **Create Check**     | Creates an HTTP(S), TCP port, ping, DNS, SSL certificate or domain expiry check.                                                                                                                                           |
 
+## Install
+
+Install it from the [Raycast Store](https://www.raycast.com/fclairamb/solidping).
+
+To run it from source instead (needs Node.js 22 or later):
+
+```bash
+git clone https://github.com/fclairamb/solidping-raycast.git
+cd solidping-raycast
+npm install
+npm run dev
+```
+
+`npm run dev` builds the extension and adds it to Raycast. It stays installed after you stop it with `Ctrl+C`.
+
 ## Setup
 
 1. Sign in to SolidPing (https://solidping.io, or your own server).
