@@ -28,8 +28,7 @@ npm run dev
 
 ### Find a check from the root search
 
-- **Query argument**: type `Search Checks`, press `Tab`, type part of the check name and press `↵`. Give the command an alias (for example `sp`) in Raycast settings to make it `sp`, `Tab`, `api`.
-- **Fallback command**: add Search Checks to your fallback commands (type anything in the root search, press `⌘K` on one of the commands listed under "Use … with" and choose **Manage Fallback Commands**). Type a check name in the root search and pick **Search Checks** at the bottom of the results.
+Add Search Checks to your fallback commands: type anything in the root search, press `⌘K` on one of the commands listed under "Use … with" and choose **Manage Fallback Commands**. Then type a check name in the root search and pick **Search Checks** at the bottom of the results.
 
 ## Setup
 
