@@ -7,7 +7,7 @@
 | Command              | What it does                                                                                                                                                                                                               |
 | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Search Checks**    | Lists every check with its status (up, down, degraded, paused...). Filter by status, open a check in SolidPing, copy its URL or target, and see its 20 most recent results.                                                |
-| **Active Incidents** | Lists the open incidents. Acknowledge (`⌘K`), resolve (`⌘⇧R`) or open them in SolidPing. Switch to recently resolved incidents with the dropdown.                                                                          |
+| **Active Incidents** | Lists the open incidents. Acknowledge (`⌘↵`), resolve (`⌘⇧R`) or open them in SolidPing. Switch to recently resolved incidents with the dropdown.                                                                          |
 | **Menu Bar Status**  | A menu bar indicator refreshed every minute: green when all checks are up, orange when a check fails without an open incident, red with the number of open incidents. The menu lists the incidents and the failing checks. |
 | **Create Check**     | Creates an HTTP(S), TCP port, ping, DNS, SSL certificate or domain expiry check.                                                                                                                                           |
 
