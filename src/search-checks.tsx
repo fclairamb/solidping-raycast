@@ -16,10 +16,10 @@ const FILTERS = [
   { value: "paused", title: "Paused" },
 ];
 
-export default function SearchChecks(props: LaunchProps<{ arguments: Arguments.SearchChecks }>) {
+export default function SearchChecks(props: LaunchProps) {
   const [filter, setFilter] = useState("all");
-  // Prefilled from the command argument, or from the root search text when run as a fallback command.
-  const [searchText, setSearchText] = useState(props.arguments.query || props.fallbackText || "");
+  // Prefilled with the root search text when run as a fallback command.
+  const [searchText, setSearchText] = useState(props.fallbackText ?? "");
   const client = getClient();
   const { data: dashboardUrl } = usePromise(() => client.dashboardUrl(), [], {
     onError: () => undefined,
