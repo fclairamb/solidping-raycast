@@ -10,15 +10,14 @@ src=$(cd "$(dirname "$0")/.." && pwd)
 mkdir -p "$dest"
 
 cd "$src"
-git ls-files -z \
-  | grep -zvE '^(LICENSE|CONTRIBUTING\.md|scripts/)' \
-  | rsync -a --from0 --files-from=- ./ "$dest/"
+files=$(git ls-files | grep -vE '^(LICENSE|CONTRIBUTING\.md|scripts/)')
+printf '%s\n' "$files" | rsync -a --files-from=- ./ "$dest/"
 
-# Remove files that no longer exist here (keep node_modules if any).
-(cd "$dest" && find . -type f -not -path './node_modules/*' -print0) | while IFS= read -r -d '' f; do
-  f=${f#./}
-  git ls-files --error-unmatch -- "$f" >/dev/null 2>&1 || rm -f "$dest/$f"
-done
+# Remove what is not part of the Store copy (deleted here, or excluded above); keep node_modules.
+(cd "$dest" && find . -type f -not -path './node_modules/*' -not -name package-lock.json) | sed 's#^\./##' \
+  | while IFS= read -r f; do
+    grep -qxF -- "$f" <<<"$files" || rm -f "$dest/$f"
+  done
 find "$dest" -type d -empty -not -path '*/node_modules/*' -delete
 
 node - "$dest" <<'JS'
