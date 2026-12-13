@@ -27,7 +27,15 @@
       "title": "Search Checks",
       "subtitle": "SolidPing",
       "description": "Search your checks and see their status and recent results.",
-      "mode": "view"
+      "mode": "view",
+      "arguments": [
+        {
+          "name": "query",
+          "placeholder": "Check name",
+          "type": "text",
+          "required": false
+        }
+      ]
     },
     {
       "name": "active-incidents",

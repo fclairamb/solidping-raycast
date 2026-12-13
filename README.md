@@ -26,6 +26,11 @@ npm run dev
 
 `npm run dev` builds the extension and adds it to Raycast. It stays installed after you stop it with `Ctrl+C`.
 
+### Find a check from the root search
+
+- **Query argument**: type `Search Checks`, press `Tab`, type part of the check name and press `↵`. Give the command an alias (for example `sp`) in Raycast settings to make it `sp`, `Tab`, `api`.
+- **Fallback command**: add Search Checks to your fallback commands (type anything in the root search, press `⌘K` on one of the commands listed under "Use … with" and choose **Manage Fallback Commands**). Type a check name in the root search and pick **Search Checks** at the bottom of the results.
+
 ## Setup
 
 1. Sign in to SolidPing (https://solidping.io, or your own server).
