@@ -32,7 +32,8 @@ interface Status {
   ok: boolean;
   tint: Color;
   tooltip: string;
-  okTitle: string;
+  // First line of the menu; undefined to show none.
+  summary?: string;
 }
 
 // Raycast runs this command every 30s (the manifest interval); the "Refresh Every"
@@ -72,8 +73,12 @@ function checksStatus(data: Summary | undefined): Status {
     tooltip: ok
       ? `SolidPing: all ${data?.total ?? 0} checks are up`
       : `SolidPing: ${openIncidents} open incident(s), ${failing} failing check(s)`,
-    okTitle: `All ${data?.total ?? 0} checks are up`,
+    summary: ok ? `All ${data?.total ?? 0} checks are up` : undefined,
   };
+}
+
+function plural(count: number, noun: string): string {
+  return `${count} ${noun}${count === 1 ? "" : "s"}`;
 }
 
 function incidentsStatus(data: Summary | undefined): Status {
@@ -84,9 +89,13 @@ function incidentsStatus(data: Summary | undefined): Status {
     ok,
     tint: unacknowledged > 0 ? Color.Red : openIncidents > 0 ? Color.Orange : Color.Green,
     tooltip: ok
-      ? "SolidPing: no open incident"
-      : `SolidPing: ${openIncidents} open incident(s), ${unacknowledged} not acknowledged`,
-    okTitle: "No open incident",
+      ? "SolidPing: no incidents"
+      : `SolidPing: ${plural(openIncidents, "incident")}, ${unacknowledged} not acknowledged`,
+    summary: ok
+      ? "No incidents"
+      : unacknowledged > 0
+        ? `${plural(openIncidents, "incident")}, ${unacknowledged} not acknowledged`
+        : `${plural(openIncidents, "incident")}, all acknowledged`,
   };
 }
 
@@ -127,8 +136,11 @@ export default function MenuBar() {
           <MenuBarExtra.Item title={error.message} icon={Icon.Warning} onAction={() => openExtensionPreferences()} />
         </MenuBarExtra.Section>
       )}
-      {data && ok && (
-        <MenuBarExtra.Item title={status.okTitle} icon={{ source: Icon.CheckCircle, tintColor: Color.Green }} />
+      {data && !error && status.summary && (
+        <MenuBarExtra.Item
+          title={status.summary}
+          icon={{ source: status.ok ? Icon.CheckCircle : Icon.ExclamationMark, tintColor: status.tint }}
+        />
       )}
       {data && data.incidents.length > 0 && (
         <MenuBarExtra.Section title={`Active Incidents (${data.incidents.length})`}>
