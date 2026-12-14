@@ -4,12 +4,12 @@
 
 ## Commands
 
-| Command              | What it does                                                                                                                                                                                                               |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Search Checks**    | Lists every check with its status (up, down, degraded, paused...). Filter by status, open a check in SolidPing, copy its URL or target, and see its 20 most recent results.                                                |
-| **Active Incidents** | Lists the open incidents. Acknowledge (`⌘↵`), resolve (`⌘⇧R`) or open them in SolidPing. Switch to recently resolved incidents with the dropdown.                                                                          |
-| **Menu Bar Status**  | A menu bar indicator refreshed every minute (30 seconds to 15 minutes, set in its preferences): green when all checks are up, orange when a check fails without an open incident, red with the number of open incidents. The menu lists the incidents and the failing checks. |
-| **Create Check**     | Creates an HTTP(S), TCP port, ping, DNS, SSL certificate or domain expiry check.                                                                                                                                           |
+| Command              | What it does                                                                                                                                                                                                                                                                                                                                        |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Search Checks**    | Lists every check with its status (up, down, degraded, paused...). Filter by status, open a check in SolidPing, copy its URL or target, and see its 20 most recent results.                                                                                                                                                                         |
+| **Active Incidents** | Lists the open incidents. Acknowledge (`⌘↵`), resolve (`⌘⇧R`) or open them in SolidPing. Switch to recently resolved incidents with the dropdown.                                                                                                                                                                                                   |
+| **Menu Bar Status**  | A menu bar indicator refreshed every minute (30 seconds to 15 minutes, set in its preferences): based on the checks (green when all checks are up, orange when a check fails without an open incident, red with the number of open incidents) or on the incidents alone (see its preferences). The menu lists the incidents and the failing checks. |
+| **Create Check**     | Creates an HTTP(S), TCP port, ping, DNS, SSL certificate or domain expiry check.                                                                                                                                                                                                                                                                    |
 
 ## Install
 
@@ -45,7 +45,10 @@ Add Search Checks to your fallback commands: type anything in the root search, p
 | SolidPing URL | Defaults to `https://solidping.io`. Set it to the URL of your server if you host SolidPing yourself. |
 | Organization  | Organization slug. Leave it empty to use the organization the token was created in.                  |
 
-Menu Bar Status has its own **Refresh Every** preference (30 seconds, 1, 5 or 15 minutes; 1 minute by default). Opening the menu always refreshes it.
+Menu Bar Status has two preferences of its own:
+
+- **Status Based On**: _Checks_ (the default) colors the icon from the checks, as above. _Incidents_ looks at the open incidents only: green without open incident, orange when every open incident is acknowledged, red when one is not, with the number of open incidents. The menu then leaves the failing checks out, and the check list is not fetched.
+- **Refresh Every**: 30 seconds, 1, 5 or 15 minutes (1 minute by default). Opening the menu always refreshes it.
 
 The token acts with your permissions: acknowledging or resolving an incident and creating a check need a role that allows it in the organization.
 
