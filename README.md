@@ -2,6 +2,8 @@
 
 [SolidPing](https://solidping.io) is an open-source uptime monitoring service. This extension brings your checks and incidents to [Raycast](https://raycast.com).
 
+Self-hosting SolidPing is free and open source (AGPL-3.0). The hosted service at [solidping.io](https://solidping.io) has a free plan with limits and paid plans: see the [pricing page](https://www.solidping.io/pricing).
+
 ## Commands
 
 | Command              | What it does                                                                                                                                                                                                                                                                                                                                        |
@@ -14,17 +16,6 @@
 ## Install
 
 Install it from the [Raycast Store](https://www.raycast.com/fclairamb/solidping).
-
-To run it from source instead (needs Node.js 22 or later):
-
-```bash
-git clone https://github.com/fclairamb/solidping-raycast.git
-cd solidping-raycast
-npm install
-npm run dev
-```
-
-`npm run dev` builds the extension and adds it to Raycast. It stays installed after you stop it with `Ctrl+C`.
 
 ### Find a check from the root search
 
